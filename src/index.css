@@ -1,0 +1,254 @@
+/* Author: Jokerwpx
+// Date: 2025-11-30
+// Version: 1.0.0
+// Email①: liupop470@gmail.com
+// Email②: 3124388532@qq.com
+// Note: If you want to make modifications or maintain it, please read the development documentation, take care with the code, and write comments carefully!
+// Warning: Please do not delete the above comments! */
+
+/* 自定义字体 - 阿里巴巴健康字体 */
+@font-face {
+  font-family: 'YouSheBiaoTiHei';
+  src: url('/ziti/YouSheBiaoTiHei-2.ttf') format('truetype');
+}
+
+/* 常规体 */
+@font-face {
+  font-family: 'AlibabaHealthFont2.0CN-45R';
+  src: url('/ziti/AlibabaHealthFont2.0CN-45R.ttf') format('truetype');
+}
+
+/* 粗体 */
+@font-face {
+  font-family: 'AlibabaHealthFont2.0CN-85B';
+  src: url('/ziti/AlibabaHealthFont2.0CN-85B.ttf') format('truetype');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.custom-recharge-row > span { font-size: 13px !important; }
+.custom-recharge-row > div { width: 175px !important; }
+.custom-recharge-row input { height: 36px !important; font-size: 13px !important; padding-left: 12px !important; }
+.custom-recharge-row ~ p button.bg-violet-600 { min-height: 36px; padding-inline: 20px !important; font-size: 14px !important; }
+.recharge-product-card > span:not(.api-card-content),
+.recharge-product-card > div.relative:not(.api-card-content) { display: none !important; }
+.api-card-content { min-width: 0; overflow: hidden; }
+.api-card-content > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recharge-product-card > svg { right: -8px !important; top: -8px !important; }
+.mb-4.mt-4 > p:last-child { font-size: 12px !important; line-height: 16px !important; }
+.api-card-content > span:nth-child(1) { font-size: 12px !important; }
+.api-card-content > span:nth-child(2) { font-size: 30px !important; line-height: 1 !important; margin-top: 8px !important; }
+.api-card-content > span:nth-child(3) { font-size: 12px !important; margin-top: 10px !important; }
+.api-card-content > span:nth-child(4) { font-size: 18px !important; margin-top: 6px !important; }
+.api-card-content > div:not(.balance-panel) span:first-child { display: none !important; }
+.api-card-content > div span:last-child { display: block !important; width: 68px; font-size: 12px !important; line-height: 17px !important; white-space: normal !important; word-break: break-all; }
+.api-card-content > div span:last-child { font-weight: 600 !important; }
+.balance-panel > span:first-child { display: block !important; font-size: 12px !important; font-weight: 600 !important; }
+.balance-panel > span:last-child { display: block !important; font-size: 28px !important; font-weight: 700 !important; white-space: normal !important; width: 100% !important; max-width: none !important; line-height: 1.2 !important; overflow: visible !important; word-break: break-word !important; }
+.api-card-content > span:nth-child(4) { font-size: 16px !important; }
+
+.team-space-entry > span:not(.team-space-entry-label) {
+  display: none;
+}
+
+.team-space-member-view > .p-4 {
+  display: none;
+}
+
+.team-token-debug { display: none !important; }
+.fixed.z-\\[700\\] > div > div:has(> div > code) { display: none !important; }
+[class*="z-[700]"] > div > div:has(code) { display: none !important; }
+
+.uuid-primary-row ~ button[title*="UUID"] {
+  display: none;
+}
+
+.uuid-primary-row ~ p.text-right:last-of-type {
+  display: none;
+}
+
+.uuid-primary-row { order: 3; }
+.uuid-primary-row + p { order: 5; }
+.uuid-primary-row + p + .flex.items-center.justify-between { order: 2; }
+
+/* 设置默认字体为阿里巴巴健康粗体 */
+@layer base {
+  body {
+    font-family: 'AlibabaHealthFont2.0CN-85B', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  :root {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+ 
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+ 
+    --popover: 224 71% 4%;
+    --popover-foreground: 215 20.2% 65.1%;
+ 
+    --card: 224 71% 4%;
+    --card-foreground: 213 31% 91%;
+ 
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+ 
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 1.2%;
+ 
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+ 
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+ 
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+ 
+    --ring: 216 34% 17%;
+ 
+    --radius: 0.5rem;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+.glass-panel {
+  @apply bg-black/20 backdrop-blur-xl border border-white/10 shadow-2xl rounded-xl;
+}
+
+.context-menu {
+  @apply bg-black/80 backdrop-blur-xl border border-white/10 shadow-2xl rounded-lg;
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-300 rounded-xl;
+}
+
+.glass-button {
+  @apply bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/10 transition-all active:scale-95;
+}
+
+.titlebar-area {
+  -webkit-app-region: drag;
+  height: 32px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* 鼠标样式由 JS 动态控制，见 HomePage.tsx */
+
+/* 毛玻璃弹窗样式 */
+.glass-modal {
+  @apply bg-white/10 backdrop-blur-2xl border border-white/20 shadow-2xl rounded-2xl;
+}
+
+/* 自定义滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 深色主题下拉框样式 */
+select {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #1e1e28;
+  color: white;
+  padding: 8px 12px;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+  background-color: #2a2a38;
+}
+
+/* macOS Dock-like bounce-in animation */
+@keyframes dockBounceIn {
+  0% {
+    transform: scale(0.3) translateY(40px);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.06) translateY(-6px);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.97) translateY(2px);
+  }
+  85% {
+    transform: scale(1.02) translateY(-1px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Badge 3D circular wobble (clockwise, smooth) */
+@keyframes badgeWobble {
+  0%   { transform: rotateX(0deg) rotateY(0deg) scale3d(1.05, 1.05, 1.05); }
+  25%  { transform: rotateX(6deg) rotateY(6deg) scale3d(1.05, 1.05, 1.05); }
+  50%  { transform: rotateX(-6deg) rotateY(6deg) scale3d(1.05, 1.05, 1.05); }
+  75%  { transform: rotateX(-6deg) rotateY(-6deg) scale3d(1.05, 1.05, 1.05); }
+  100% { transform: rotateX(0deg) rotateY(0deg) scale3d(1.05, 1.05, 1.05); }
+}
+
+/* Smooth spin animation for loading indicators */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
